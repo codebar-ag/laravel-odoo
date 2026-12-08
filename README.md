@@ -62,6 +62,7 @@ endpoints used in day-to-day integrations.
 
 | Package  | PHP          | Laravel | Saloon | saloonphp/laravel-plugin |
 |----------|--------------|---------|--------|--------------------------|
+| v2.0.0+  | ^8.5         | ^13.0   | ^4.5   | ^5.0                     |
 | v1.11.0+ | ^8.4         | ^13.0   | ^4.5   | ^5.0                     |
 | v1.0.0   | ^8.4         | ^13.0   | ^4.0   | ^4.0                     |
 
