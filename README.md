@@ -62,9 +62,15 @@ endpoints used in day-to-day integrations.
 
 | Package  | PHP          | Laravel | Saloon | saloonphp/laravel-plugin |
 |----------|--------------|---------|--------|--------------------------|
-| v2.0.0+  | ^8.5         | ^13.0   | ^4.5   | ^5.0                     |
+| v14.x    | ^8.5         | ^13.0   | ^4.5   | ^5.0                     |
 | v1.11.0+ | ^8.4         | ^13.0   | ^4.5   | ^5.0                     |
 | v1.0.0   | ^8.4         | ^13.0   | ^4.0   | ^4.0                     |
+
+### Upgrading to v14
+
+v14 changes only the requirements: PHP 8.5 and Laravel 13 (PHP 8.4 is dropped). The public API is unchanged.
+The version jumps from v1.x to v14 to align with the codebar package fleet; upgrade with
+`composer require codebar-ag/laravel-odoo:^14.0`.
 
 ## ⚙️ Installation
 
