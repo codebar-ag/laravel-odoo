@@ -1,40 +1,30 @@
 name: release
 
+# Runs on the push of the merge commit to main, not on the pull_request event: GitHub withholds
+# repository secrets (MY_GITHUB_TOKEN) from pull_request runs of fork PRs (merging an outside
+# contribution failed to tag with 401), and pull_request_target ends in startup_failure in this
+# org. A push always has the secrets, and the merge commit message carries the PR title, so
+# the bump keywords in the title still steer the bump (merge with --merge or keep the title in squash).
+# BRANCH_HISTORY: last reads ONLY the merge commit. The default (compare) scans every commit message
+# since the last tag, so a commit body that merely mentions the major keyword cut an unwanted major.
 on:
-  pull_request:
-    types:
-      - closed
+  push:
     branches:
       - main
 jobs:
   release:
     name: Release
-    # Only merged PRs release. Closing a PR without merging (e.g. a superseded
-    # Dependabot PR) must not tag its test-merge commit.
-    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: '0'
-      # Tags are always full vMAJOR.MINOR.PATCH and only made here. A hand-made
-      # two-part tag (v1.12) is read by Packagist as 1.12.0, so the next
-      # computed v1.12.0 would point at another commit and be rejected.
       - name: Bump version and push tag
-        id: tag
         uses: anothrNick/github-tag-action@1.75.0
         env:
           GITHUB_TOKEN: ${{ secrets.MY_GITHUB_TOKEN }}
           WITH_V: true
           RELEASE_BRANCHES: main
           DEFAULT_BUMP: minor
-
-      # Publish the release with generated notes, so the changelog workflow
-      # (on: release released) always has notes and nobody tags by hand.
-      - name: Create GitHub release
-        uses: softprops/action-gh-release@v3
-        with:
-          token: ${{ secrets.MY_GITHUB_TOKEN }}
-          tag_name: ${{ steps.tag.outputs.new_tag }}
-          name: ${{ steps.tag.outputs.new_tag }}
-          generate_release_notes: true
+          BRANCH_HISTORY: last
